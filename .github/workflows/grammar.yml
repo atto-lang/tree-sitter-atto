@@ -1,0 +1,32 @@
+name: Grammar pilot
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  grammar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Tree-sitter CLI
+        run: npm install --no-save --ignore-scripts=false tree-sitter-cli@0.25.10
+      - name: Generate and test
+        run: |
+          node --check grammar.js
+          ./node_modules/.bin/tree-sitter generate
+          ./node_modules/.bin/tree-sitter test
+      - name: Require parse recovery for missing result annotation
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'fnc no_annotation() { return 1; }\n' > missing.atto
+          status=0
+          ./node_modules/.bin/tree-sitter parse missing.atto > parse.log 2>&1 || status=$?
+          cat parse.log
+          test "$status" -eq 1
+          grep -Eq '\\(ERROR|\\(MISSING' parse.log
