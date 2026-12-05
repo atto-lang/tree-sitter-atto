@@ -1,0 +1,49 @@
+==================
+Subtraction associates to the left
+==================
+fnc main(): int { return 9 - 4 - 2; }
+---
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (result_type (type_reference (identifier)))
+    (block
+      (return_statement
+        (binary_expression
+          (binary_expression (integer_literal) (integer_literal))
+          (integer_literal))))))
+
+==================
+Parentheses override multiplication
+==================
+fnc main(): int { return (1 + 2) * 3; }
+---
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (result_type (type_reference (identifier)))
+    (block
+      (return_statement
+        (binary_expression
+          (parenthesized_expression
+            (binary_expression (integer_literal) (integer_literal)))
+          (integer_literal))))))
+
+==================
+Unicode is retained inside a comment
+==================
+fnc main(): int {
+  // café λ
+  return 42;
+}
+---
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (result_type (type_reference (identifier)))
+    (block
+      (line_comment)
+      (return_statement (integer_literal)))))
