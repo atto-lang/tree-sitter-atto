@@ -20,6 +20,8 @@ jobs:
           node --check grammar.js
           ./node_modules/.bin/tree-sitter generate
           ./node_modules/.bin/tree-sitter test
+      - name: Compare incremental and fresh concrete syntax trees
+        run: cargo test --manifest-path tests/incremental/Cargo.toml
       - name: Require parse recovery for missing result annotation
         shell: bash
         run: |
