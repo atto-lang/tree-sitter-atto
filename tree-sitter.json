@@ -1,0 +1,29 @@
+{
+  "grammars": [
+    {
+      "name": "atto",
+      "camelcase": "Atto",
+      "scope": "source.atto",
+      "path": ".",
+      "file-types": [
+        "atto"
+      ],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.0.1",
+    "description": "Experimental bounded AttoLang tooling grammar",
+    "links": {
+      "repository": "https://github.com/atto-lang/tree-sitter-atto"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "rust": false,
+    "node": false,
+    "python": false,
+    "go": false,
+    "swift": false
+  }
+}
