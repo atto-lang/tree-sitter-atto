@@ -1,0 +1,58 @@
+==================
+Explicit arrow return and multiplication precedence
+==================
+pub fnc main() -> int { return 1 + 2 * 3; }
+---
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (result_type (type_reference (identifier)))
+    (block
+      (return_statement
+        (binary_expression
+          (integer_literal)
+          (binary_expression (integer_literal) (integer_literal)))))))
+
+==================
+Colon return and parameter
+==================
+fnc identity(int value): int { return value; }
+---
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list (parameter (type_reference (identifier)) (identifier)))
+    (result_type (type_reference (identifier)))
+    (block (return_statement (identifier)))))
+
+==================
+Conditional and unary expression
+==================
+fnc clamp(int x): int {
+  if x < 0 then return -1; fi
+  return x;
+}
+---
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list (parameter (type_reference (identifier)) (identifier)))
+    (result_type (type_reference (identifier)))
+    (block
+      (if_statement
+        (binary_expression (identifier) (integer_literal))
+        (return_statement (unary_expression (integer_literal))))
+      (return_statement (identifier)))))
+
+==================
+Explicit void
+==================
+fnc noop() -> void {}
+---
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (result_type (type_reference (identifier)))
+    (block)))
